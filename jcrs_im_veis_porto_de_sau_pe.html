@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JCRS Imóveis | Porto de Sauípe - BA</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        ocean: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0284c7',
+                            600: '#0369a1',
+                            700: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        forest: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#16a34a',
+                            600: '#15803d',
+                            700: '#166534',
+                        },
+                        sand: {
+                            50: '#fdfcf8',
+                            100: '#f7f3e8',
+                            200: '#ede4cf',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .property-card {
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .property-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(12, 74, 110, 0.1), 0 8px 10px -6px rgba(12, 74, 110, 0.08);
+        }
+    </style>
+</head>
+<body class="bg-sand-50 text-slate-800 antialiased flex flex-col min-h-screen">
+
+    <!-- ==================== HEADER / CABEÇALHO PÚBLICO ==================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo JCRS Imóveis -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-ocean-600 to-forest-600 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <i data-lucide="palmtree" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-extrabold tracking-tight text-ocean-900 block leading-none">JCRS <span class="text-forest-600">Imóveis</span></span>
+                        <span class="text-[11px] font-medium text-slate-500 tracking-wide uppercase">Porto de Sauípe • BA</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center gap-2">
+                    <a href="#inicio" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-ocean-600 hover:bg-ocean-50 transition-colors">Início</a>
+                    <a href="#imoveis" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-ocean-600 hover:bg-ocean-50 transition-colors">Imóveis</a>
+                    <a href="#sobre" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-700 hover:text-ocean-600 hover:bg-ocean-50 transition-colors">Sobre</a>
+                    <a id="header-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
+                       class="ml-2 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm transition-all">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        Falar no WhatsApp
+                    </a>
+                </nav>
+
+                <!-- Botão Menu Mobile -->
+                <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 transition-colors" aria-label="Abrir menu">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 bg-white px-4 pt-2 pb-5 space-y-2 shadow-lg">
+            <a href="#inicio" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-ocean-50 hover:text-ocean-700">Início</a>
+            <a href="#imoveis" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-ocean-50 hover:text-ocean-700">Imóveis</a>
+            <a href="#sobre" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-medium text-slate-700 hover:bg-ocean-50 hover:text-ocean-700">Sobre</a>
+            <a id="mobile-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" onclick="toggleMobileMenu()"
+               class="flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-base font-semibold bg-emerald-600 text-white hover:bg-emerald-700">
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                Falar no WhatsApp
+            </a>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+        <!-- ==================== HERO / BANNER PRINCIPAL ==================== -->
+        <section id="inicio" class="relative overflow-hidden bg-ocean-900 text-white">
+            <div class="absolute inset-0 z-0">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80"
+                     onerror="this.onerror=null; this.src='https://placehold.co/1920x1080/0c4a6e/ffffff?text=Porto+de+Sau%C3%ADpe+-+BA';"
+                     alt="Litoral, natureza e cidade em Porto de Sauípe, Bahia"
+                     class="w-full h-full object-cover opacity-35 scale-105">
+                <div class="absolute inset-0 bg-gradient-to-br from-ocean-900/90 via-ocean-800/75 to-forest-900/80"></div>
+            </div>
+
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
+                <div class="max-w-3xl">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-xs sm:text-sm font-medium mb-6 text-ocean-50">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-emerald-300"></i>
+                        Porto de Sauípe • Entre Rios, Bahia
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+                        Seu espaço entre a <span class="text-sky-300">praia</span>, a <span class="text-emerald-300">mata</span> e a <span class="text-amber-200">cidade</span>.
+                    </h1>
+                    <p class="text-lg sm:text-xl text-slate-200 leading-relaxed mb-10 max-w-2xl">
+                        Na <strong>JCRS Imóveis</strong> você encontra terrenos, lotes e imóveis selecionados em Porto de Sauípe. Atendimento direto e personalizado para agendar visitas e encontrar a melhor oportunidade.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-4">
+                        <a href="#imoveis" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-white text-ocean-900 font-bold text-base shadow-xl hover:bg-ocean-50 transition-all hover:scale-[1.02]">
+                            <i data-lucide="search" class="w-5 h-5 text-ocean-600"></i>
+                            Ver Imóveis Disponíveis
+                        </a>
+                        <a id="hero-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-emerald-600 text-white font-semibold text-base border border-emerald-500 shadow-lg hover:bg-emerald-500 transition-all">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            Falar com o Consultor
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Destaques da região -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-14 sm:mt-16 pt-8 border-t border-white/15">
+                    <div class="flex items-center gap-3.5 bg-white/10 backdrop-blur-sm p-4 rounded-2xl border border-white/10">
+                        <div class="w-10 h-10 rounded-xl bg-sky-500/30 flex items-center justify-center text-sky-200 shrink-0">
+                            <i data-lucide="waves" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-white text-sm">Litoral e Praia</h3>
+                            <p class="text-xs text-slate-300">Lotes e casas próximos ao mar</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3.5 bg-white/10 backdrop-blur-sm p-4 rounded-2xl border border-white/10">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/30 flex items-center justify-center text-emerald-200 shrink-0">
+                            <i data-lucide="trees" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-white text-sm">Área de Mata e Verde</h3>
+                            <p class="text-xs text-slate-300">Terrenos amplos e tranquilos</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3.5 bg-white/10 backdrop-blur-sm p-4 rounded-2xl border border-white/10">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500/30 flex items-center justify-center text-amber-200 shrink-0">
+                            <i data-lucide="building-2" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-white text-sm">Centro e Cidade</h3>
+                            <p class="text-xs text-slate-300">Perto de comércio e serviços</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== GALERIA / VITRINE DE IMÓVEIS ==================== -->
+        <section id="imoveis" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-forest-600 mb-2 block">Vitrine JCRS Imóveis</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-ocean-900 tracking-tight">Imóveis e Terrenos à Venda</h2>
+                    <p class="text-slate-600 mt-2 max-w-2xl">Explore nossas opções em Porto de Sauípe. Gostou de algum terreno ou imóvel? Clique em <strong>Falar com o Consultor</strong> para tirar dúvidas e agendar uma visita.</p>
+                </div>
+
+                <!-- Filtros por categoria -->
+                <div class="flex flex-wrap gap-2" id="filter-container">
+                    <button onclick="setFilter('todos')" data-filter="todos" class="filter-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-ocean-600 text-white shadow-sm transition-all">Todos</button>
+                    <button onclick="setFilter('praia')" data-filter="praia" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-white text-slate-700 border border-slate-200 hover:bg-ocean-50 transition-all">Praia</button>
+                    <button onclick="setFilter('mata')" data-filter="mata" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-white text-slate-700 border border-slate-200 hover:bg-forest-50 transition-all">Mata</button>
+                    <button onclick="setFilter('cidade')" data-filter="cidade" class="filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-white text-slate-700 border border-slate-200 hover:bg-amber-50 transition-all">Cidade</button>
+                </div>
+            </div>
+
+            <!-- Contador -->
+            <div class="flex items-center justify-between mb-6 text-sm text-slate-500">
+                <span id="property-count">Carregando imóveis...</span>
+            </div>
+
+            <!-- Grid Responsivo de Cards -->
+            <div id="properties-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Cards renderizados em tempo real via Firestore -->
+            </div>
+
+            <!-- Estado de Erro / Vazio -->
+            <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-dashed border-slate-300 mt-6 px-4">
+                <div class="w-16 h-16 rounded-2xl bg-ocean-50 text-ocean-500 flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="home" class="w-8 h-8"></i>
+                </div>
+                <h3 id="empty-state-title" class="text-lg font-bold text-slate-800">Nenhum imóvel encontrado</h3>
+                <p id="empty-state-desc" class="text-slate-500 mt-1 mb-6 max-w-md mx-auto">No momento não há imóveis disponíveis nesta categoria. Fale diretamente com nosso consultor para saber sobre novas oportunidades.</p>
+                <a id="empty-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-semibold hover:bg-emerald-700 transition-colors">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    Falar com o Consultor
+                </a>
+            </div>
+        </section>
+
+        <!-- ==================== SOBRE A JCRS IMÓVEIS ==================== -->
+        <section id="sobre" class="bg-white border-t border-slate-200/80 py-16 sm:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ocean-50 text-ocean-700 text-xs font-bold uppercase tracking-wider mb-4">
+                            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                            Atendimento Direto e Seguro
+                        </span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-ocean-900 tracking-tight mb-5">
+                            Por que escolher a JCRS Imóveis?
+                        </h2>
+                        <p class="text-slate-600 leading-relaxed mb-6">
+                            Conhecemos de perto cada região de Porto de Sauípe — desde os lotes próximos à praia, passando pelas áreas tranquilas cercadas de mata verde, até os pontos mais práticos no centro da cidade.
+                        </p>
+                        <p class="text-slate-600 leading-relaxed mb-8">
+                            Todo o atendimento é feito <strong>diretamente com o nosso consultor</strong>, garantindo indicação transparente, acompanhamento presencial nas visitas e total segurança na negociação do seu terreno ou imóvel.
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="flex items-start gap-3 p-4 rounded-2xl bg-sand-50 border border-slate-100">
+                                <div class="w-9 h-9 rounded-xl bg-ocean-100 text-ocean-700 flex items-center justify-center shrink-0">
+                                    <i data-lucide="compass" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 text-sm">Visitas Guiadas</h3>
+                                    <p class="text-xs text-slate-600 mt-0.5">Levamos você para conhecer o terreno pessoalmente.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3 p-4 rounded-2xl bg-sand-50 border border-slate-100">
+                                <div class="w-9 h-9 rounded-xl bg-forest-100 text-forest-700 flex items-center justify-center shrink-0">
+                                    <i data-lucide="handshake" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 text-sm">Contato Centralizado</h3>
+                                    <p class="text-xs text-slate-600 mt-0.5">Atendimento ágil e direto pelo WhatsApp do consultor.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative">
+                        <div class="aspect-[4/3] rounded-3xl overflow-hidden shadow-xl border border-slate-200">
+                            <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1000&q=80"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/800x600/e0f2fe/0369a1?text=JCRS+Im%C3%B3veis+Porto+de+Sau%C3%ADpe';"
+                                 alt="Natureza e litoral em Porto de Sauípe"
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <div class="mt-5 sm:mt-0 sm:absolute sm:-bottom-5 sm:-left-5 bg-ocean-900 text-white p-5 rounded-2xl shadow-xl max-w-xs">
+                            <p class="text-sm font-semibold mb-1">Procurando um terreno específico?</p>
+                            <p class="text-xs text-slate-300 mb-3">Fale conosco e indicamos a melhor opção para o seu objetivo.</p>
+                            <a id="about-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-300 hover:text-emerald-200">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                Chamar no WhatsApp &rarr;
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER / RODAPÉ LIMPO ==================== -->
+    <footer class="bg-slate-900 text-slate-300 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ocean-500 to-forest-500 flex items-center justify-center text-white">
+                        <i data-lucide="palmtree" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="text-base font-extrabold text-white block leading-none">JCRS Imóveis</span>
+                        <span class="text-xs text-slate-400">Porto de Sauípe, Entre Rios - BA</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-5">
+                    <a id="footer-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600/20 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-600/30 text-sm font-medium transition-colors">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        Falar com o Consultor
+                    </a>
+                </div>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-slate-800 flex items-center justify-between text-xs text-slate-500">
+                <p>&copy; 2026 JCRS Imóveis — Porto de Sauípe, Entre Rios - BA.</p>
+                <!-- Ícone discreto de cadeado para Acesso Restrito do Administrador -->
+                <button onclick="openAdminAccess()" class="p-2 rounded-lg text-slate-600 hover:text-slate-400 hover:bg-slate-800/80 transition-colors" title="Área do Administrador" aria-label="Área do Administrador">
+                    <i data-lucide="lock" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL: LOGIN DO ADMINISTRADOR (FIREBASE AUTH) ==================== -->
+    <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+            <button onclick="closeAdminLoginModal()" class="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors" aria-label="Fechar">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="w-12 h-12 rounded-2xl bg-ocean-100 text-ocean-700 flex items-center justify-center mb-4">
+                <i data-lucide="shield" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-extrabold text-ocean-900 mb-1">Área do Administrador</h3>
+            <p class="text-xs text-slate-500 mb-5">Entre com seu e-mail e senha cadastrados no Firebase Authentication.</p>
+
+            <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <div>
+                    <label for="admin-email" class="block text-xs font-semibold text-slate-700 mb-1.5">E-mail</label>
+                    <input type="email" id="admin-email" required placeholder="seu-email@exemplo.com"
+                           class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-ocean-500 focus:border-ocean-500 outline-none">
+                </div>
+                <div>
+                    <label for="admin-password" class="block text-xs font-semibold text-slate-700 mb-1.5">Senha</label>
+                    <input type="password" id="admin-password" required placeholder="••••••••"
+                           class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-ocean-500 focus:border-ocean-500 outline-none">
+                </div>
+                <p id="login-error" class="hidden text-xs font-medium text-red-600 bg-red-50 p-3 rounded-xl border border-red-100"></p>
+                <button type="submit" id="login-submit-btn" class="w-full py-3 rounded-xl bg-ocean-600 text-white font-bold text-sm hover:bg-ocean-700 transition-colors flex items-center justify-center gap-2">
+                    <i data-lucide="log-in" class="w-4 h-4"></i>
+                    Entrar no Painel
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: PAINEL DO ADMINISTRADOR ==================== -->
+    <div id="admin-panel-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-4xl w-full my-6 shadow-2xl border border-slate-200 overflow-hidden max-h-[92vh] flex flex-col">
+            <!-- Topo do Painel -->
+            <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+                        <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base sm:text-lg font-bold leading-none">Painel Administrativo</h3>
+                        <span id="admin-user-email" class="text-xs text-slate-400">Conectado</span>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="handleAdminLogout()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition-colors">
+                        <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                        Sair
+                    </button>
+                    <button onclick="closeAdminPanelModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white transition-colors" aria-label="Fechar painel">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Abas do Painel -->
+            <div class="flex border-b border-slate-200 bg-slate-50 px-6 shrink-0">
+                <button onclick="switchAdminTab('imoveis')" id="tab-btn-imoveis"
+                        class="px-4 py-3.5 text-sm font-bold border-b-2 border-ocean-600 text-ocean-700 flex items-center gap-2 transition-colors">
+                    <i data-lucide="home" class="w-4 h-4"></i>
+                    Imóveis
+                </button>
+                <button onclick="switchAdminTab('config')" id="tab-btn-config"
+                        class="px-4 py-3.5 text-sm font-medium border-b-2 border-transparent text-slate-600 hover:text-slate-900 flex items-center gap-2 transition-colors">
+                    <i data-lucide="settings" class="w-4 h-4"></i>
+                    Configurações
+                </button>
+            </div>
+
+            <!-- Conteúdo rolável -->
+            <div class="p-6 overflow-y-auto flex-grow">
+                <!-- ABA 1: IMÓVEIS (CRUD FIRESTORE) -->
+                <div id="admin-tab-imoveis" class="space-y-8">
+                    <form id="property-form" onsubmit="handlePropertySubmit(event)" class="bg-sand-50 rounded-2xl p-5 border border-slate-200 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h4 id="form-title" class="text-base font-bold text-ocean-900">Cadastrar Novo Imóvel / Terreno</h4>
+                            <button type="button" id="cancel-edit-btn" onclick="resetPropertyForm()" class="hidden text-xs font-semibold text-slate-500 hover:text-slate-800">
+                                Cancelar edição
+                            </button>
+                        </div>
+                        <input type="hidden" id="edit-id" value="">
+
+                        <!-- Foto (Cloudinary Link) + Preview -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center bg-white p-4 rounded-xl border border-dashed border-slate-300">
+                            <div class="aspect-video w-full rounded-lg overflow-hidden bg-slate-100 border border-slate-200">
+                                <img id="image-preview" src="https://placehold.co/600x400/e0f2fe/0369a1?text=Preview+da+Foto" alt="Preview" class="w-full h-full object-cover">
+                            </div>
+                            <div class="sm:col-span-2 space-y-2">
+                                <label for="imagemUrl" class="block text-xs font-semibold text-slate-700">Link da Foto (Cloudinary) *</label>
+                                <input type="url" id="imagemUrl" required oninput="updateImagePreview(this.value)"
+                                       placeholder="https://res.cloudinary.com/..."
+                                       class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-ocean-500 outline-none">
+                                <p class="text-[11px] text-slate-500">Suba a foto no seu <strong>Cloudinary</strong> e cole o link direto acima. A prévia aparece ao lado automaticamente.</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div class="sm:col-span-2">
+                                <label for="titulo" class="block text-xs font-semibold text-slate-700 mb-1">Título do Imóvel *</label>
+                                <input type="text" id="titulo" required placeholder="Ex: Terreno Plano Próximo à Praia"
+                                       class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-ocean-500 outline-none">
+                            </div>
+                            <div>
+                                <label for="categoria" class="block text-xs font-semibold text-slate-700 mb-1">Categoria *</label>
+                                <select id="categoria" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-ocean-500 outline-none">
+                                    <option value="praia">Praia</option>
+                                    <option value="mata">Mata</option>
+                                    <option value="cidade">Cidade</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="area" class="block text-xs font-semibold text-slate-700 mb-1">Área (m²) *</label>
+                                <input type="text" id="area" required placeholder="Ex: 360 m² (12m x 30m)"
+                                       class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-ocean-500 outline-none">
+                            </div>
+                            <div>
+                                <label for="localizacao" class="block text-xs font-semibold text-slate-700 mb-1">Localização *</label>
+                                <input type="text" id="localizacao" required placeholder="Ex: Porto de Sauípe • 300m do mar"
+                                       class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-ocean-500 outline-none">
+                            </div>
+                            <div>
+                                <label for="preco" class="block text-xs font-semibold text-slate-700 mb-1">Preço (R$) *</label>
+                                <input type="text" id="preco" required placeholder="Ex: R$ 145.000,00"
+                                       class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-ocean-500 outline-none">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label for="descricao" class="block text-xs font-semibold text-slate-700 mb-1">Descrição e Detalhes *</label>
+                                <textarea id="descricao" rows="3" required placeholder="Documentação, água, energia, acesso, proximidade da praia ou centro..."
+                                          class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:ring-2 focus:ring-ocean-500 outline-none resize-y"></textarea>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="submit-property-btn" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-ocean-600 text-white font-bold text-sm hover:bg-ocean-700 transition-colors">
+                            <i data-lucide="save" class="w-4 h-4"></i>
+                            Salvar Imóvel no Firebase
+                        </button>
+                    </form>
+
+                    <!-- Lista de Imóveis Cadastrados -->
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <h4 class="text-sm font-bold text-slate-800">Imóveis Cadastrados no Banco de Dados</h4>
+                            <button onclick="seedSampleProperties()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-forest-50 text-forest-700 border border-forest-200 hover:bg-forest-100 text-xs font-semibold transition-colors">
+                                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                                Adicionar 3 Exemplos Iniciais
+                            </button>
+                        </div>
+                        <div id="admin-properties-list" class="space-y-2.5">
+                            <!-- Renderizado via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ABA 2: CONFIGURAÇÕES (WHATSAPP E MENSAGEM PADRÃO) -->
+                <div id="admin-tab-config" class="hidden space-y-6">
+                    <div class="bg-emerald-50/70 rounded-2xl p-6 border border-emerald-200/80">
+                        <h4 class="text-base font-bold text-emerald-900 flex items-center gap-2 mb-2">
+                            <i data-lucide="message-circle" class="w-5 h-5 text-emerald-600"></i>
+                            Configurações de Contato Oficial
+                        </h4>
+                        <p class="text-xs text-emerald-800/80 mb-5">
+                            Ao salvar aqui, <strong>todos os visitantes do site</strong> passarão a ser direcionados automaticamente para este número de WhatsApp e mensagem padrão.
+                        </p>
+
+                        <form onsubmit="handleSaveConfig(event)" class="space-y-4">
+                            <div>
+                                <label for="config-whatsapp" class="block text-xs font-semibold text-emerald-900 mb-1.5">Número do WhatsApp (com 55 + DDD + número)</label>
+                                <input type="text" id="config-whatsapp" required placeholder="5571996360698"
+                                       class="w-full px-4 py-3 rounded-xl border border-emerald-300 text-sm bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+                            </div>
+                            <div>
+                                <label for="config-mensagem" class="block text-xs font-semibold text-emerald-900 mb-1.5">Mensagem Padrão (botões gerais do site)</label>
+                                <textarea id="config-mensagem" rows="3" required
+                                          class="w-full px-4 py-3 rounded-xl border border-emerald-300 text-sm bg-white focus:ring-2 focus:ring-emerald-500 outline-none resize-y"></textarea>
+                            </div>
+                            <button type="submit" id="save-config-btn" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-700 transition-colors">
+                                <i data-lucide="save" class="w-4 h-4"></i>
+                                Salvar Configurações no Firebase
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: CONFIRMAÇÃO DE EXCLUSÃO ==================== -->
+    <div id="delete-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 text-center">
+            <div class="w-12 h-12 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="trash-2" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Remover este imóvel?</h3>
+            <p class="text-sm text-slate-600 mb-6">O imóvel será excluído permanentemente do Firestore e da vitrine pública.</p>
+            <div class="flex gap-3">
+                <button onclick="closeDeleteModal()" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 font-semibold text-sm hover:bg-slate-200 transition-colors">
+                    Cancelar
+                </button>
+                <button onclick="confirmDeleteProperty()" class="flex-1 px-4 py-2.5 rounded-xl bg-red-600 text-white font-semibold text-sm hover:bg-red-700 transition-colors">
+                    Sim, remover
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST / NOTIFICAÇÃO ==================== -->
+    <div id="toast" class="fixed bottom-6 right-6 z-[70] hidden items-center gap-2.5 px-5 py-3.5 rounded-2xl bg-slate-900 text-white text-sm font-medium shadow-2xl border border-slate-700">
+        <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400"></i>
+        <span id="toast-message">Ação realizada com sucesso!</span>
+    </div>
+
+    <!-- ==================== FIREBASE & APP SCRIPT (ES MODULES) ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import {
+            getFirestore,
+            collection,
+            onSnapshot,
+            addDoc,
+            updateDoc,
+            deleteDoc,
+            doc,
+            setDoc,
+            getDoc,
+            query,
+            orderBy,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+        import {
+            getAuth,
+            signInWithEmailAndPassword,
+            signOut,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+        // Configuração oficial do seu projeto Firebase (JCRS Imóveis)
+        const firebaseConfig = {
+            apiKey: "AIzaSyCUwYqW5Il6SnAa8cDtzZ_Mb2GfUDu87dM",
+            authDomain: "jcrs-imoveis.firebaseapp.com",
+            projectId: "jcrs-imoveis",
+            storageBucket: "jcrs-imoveis.firebasestorage.app",
+            messagingSenderId: "352922083484",
+            appId: "1:352922083484:web:398cf62a8cd7a0ed730d59"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        // Valores padrão (fallback caso configuracoes/geral ainda não exista)
+        const DEFAULT_WHATSAPP = "5571996360698";
+        const DEFAULT_MESSAGE = "Olá! Vi o anúncio Porto de Sauípe no site JCRS Imóveis e gostaria de mais informações sobre imóveis à venda.";
+
+        let properties = [];
+        let siteConfig = {
+            whatsapp: DEFAULT_WHATSAPP,
+            mensagemPadrao: DEFAULT_MESSAGE
+        };
+        let currentFilter = 'todos';
+        let currentUser = null;
+        let propertyIdToDelete = null;
+        let toastTimeout = null;
+
+        // Funções utilitárias
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text || '';
+            return div.innerHTML;
+        }
+
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            msgEl.textContent = message;
+            toast.className = `fixed bottom-6 right-6 z-[70] flex items-center gap-2.5 px-5 py-3.5 rounded-2xl text-white text-sm font-medium shadow-2xl border ${
+                isError ? 'bg-red-700 border-red-500' : 'bg-slate-900 border-slate-700'
+            }`;
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3500);
+        }
+
+        function buildWhatsAppUrl(customText) {
+            const digits = (siteConfig.whatsapp || DEFAULT_WHATSAPP).replace(/\D/g, '');
+            const fullNumber = digits.length <= 11 ? `55${digits}` : digits;
+            const text = customText || siteConfig.mensagemPadrao || DEFAULT_MESSAGE;
+            return `https://wa.me/${fullNumber}?text=${encodeURIComponent(text)}`;
+        }
+
+        function updateGlobalWhatsAppLinks() {
+            const url = buildWhatsAppUrl(siteConfig.mensagemPadrao);
+            ['header-whatsapp-btn', 'mobile-whatsapp-btn', 'hero-whatsapp-btn', 'about-whatsapp-btn', 'footer-whatsapp-btn', 'empty-whatsapp-btn'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.href = url;
+            });
+            const waInput = document.getElementById('config-whatsapp');
+            const msgInput = document.getElementById('config-mensagem');
+            if (waInput) waInput.value = siteConfig.whatsapp || DEFAULT_WHATSAPP;
+            if (msgInput) msgInput.value = siteConfig.mensagemPadrao || DEFAULT_MESSAGE;
+        }
+
+        function getCategoryBadge(category) {
+            if (category === 'praia') {
+                return `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-800 border border-sky-200"><i data-lucide="waves" class="w-3 h-3"></i> Praia</span>`;
+            }
+            if (category === 'mata') {
+                return `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200"><i data-lucide="trees" class="w-3 h-3"></i> Mata</span>`;
+            }
+            return `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200"><i data-lucide="building-2" class="w-3 h-3"></i> Cidade</span>`;
+        }
+
+        // ==================== CARREGAMENTO EM TEMPO REAL (FIRESTORE) ====================
+        function listenToConfig() {
+            const configRef = doc(db, 'configuracoes', 'geral');
+            onSnapshot(configRef, (snap) => {
+                if (snap.exists()) {
+                    const data = snap.data();
+                    siteConfig.whatsapp = data.whatsapp || DEFAULT_WHATSAPP;
+                    siteConfig.mensagemPadrao = data.mensagemPadrao || DEFAULT_MESSAGE;
+                } else {
+                    siteConfig.whatsapp = DEFAULT_WHATSAPP;
+                    siteConfig.mensagemPadrao = DEFAULT_MESSAGE;
+                }
+                updateGlobalWhatsAppLinks();
+                renderProperties();
+            }, (error) => {
+                console.warn('Erro ao ler configuracoes/geral:', error);
+                updateGlobalWhatsAppLinks();
+            });
+        }
+
+        function listenToProperties() {
+            const q = query(collection(db, 'imoveis'), orderBy('createdAt', 'desc'));
+            onSnapshot(q, (snapshot) => {
+                properties = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                renderProperties();
+                renderAdminList();
+            }, (error) => {
+                console.error('Erro ao ler imóveis do Firestore:', error);
+                document.getElementById('property-count').textContent = 'Não foi possível carregar os imóveis.';
+                const emptyState = document.getElementById('empty-state');
+                document.getElementById('empty-state-title').textContent = 'Aguardando configuração do banco';
+                document.getElementById('empty-state-desc').textContent = 'Verifique as regras de leitura do Firestore ou entre no Painel Admin para adicionar seus primeiros imóveis.';
+                emptyState.classList.remove('hidden');
+                lucide.createIcons();
+            });
+        }
+
+        // Renderiza a vitrine pública (apenas 1 botão por card: Falar com o Consultor)
+        function renderProperties() {
+            const grid = document.getElementById('properties-grid');
+            const emptyState = document.getElementById('empty-state');
+            const countEl = document.getElementById('property-count');
+
+            const filtered = currentFilter === 'todos'
+                ? properties
+                : properties.filter(p => p.categoria === currentFilter);
+
+            countEl.textContent = filtered.length === 1
+                ? '1 imóvel disponível'
+                : `${filtered.length} imóveis disponíveis`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                document.getElementById('empty-state-title').textContent = properties.length === 0
+                    ? 'Em breve novos imóveis em Porto de Sauípe'
+                    : 'Nenhum imóvel nesta categoria';
+                document.getElementById('empty-state-desc').textContent = 'Fale diretamente com nosso consultor pelo WhatsApp para saber sobre novas oportunidades disponíveis.';
+                emptyState.classList.remove('hidden');
+                lucide.createIcons();
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(prop => {
+                const safeImg = prop.imagemUrl || 'https://placehold.co/600x400/e0f2fe/0369a1?text=JCRS+Im%C3%B3veis';
+                const waMsg = `Olá! Vi o anúncio '${prop.titulo}' em Porto de Sauípe no site JCRS Imóveis e gostaria de mais informações sobre imóveis à venda.`;
+                const waLink = buildWhatsAppUrl(waMsg);
+
+                return `
+                    <article class="property-card bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm flex flex-col">
+                        <div class="relative aspect-[16/10] w-full bg-slate-200 overflow-hidden">
+                            <img src="${escapeHtml(safeImg)}"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/600x400/e0f2fe/0369a1?text=JCRS+Im%C3%B3veis';"
+                                 alt="${escapeHtml(prop.titulo)}"
+                                 class="w-full h-full object-cover">
+                            <div class="absolute top-3.5 left-3.5">
+                                ${getCategoryBadge(prop.categoria)}
+                            </div>
+                        </div>
+
+                        <div class="p-6 flex flex-col flex-grow">
+                            <div class="mb-3">
+                                <span class="text-xl font-extrabold text-ocean-700 block mb-1">${escapeHtml(prop.preco)}</span>
+                                <h3 class="text-lg font-bold text-slate-900 leading-snug">${escapeHtml(prop.titulo)}</h3>
+                            </div>
+
+                            <div class="space-y-2 text-sm text-slate-600 mb-4 bg-sand-50 p-3.5 rounded-2xl border border-slate-100">
+                                <div class="flex items-start gap-2">
+                                    <i data-lucide="map-pin" class="w-4 h-4 text-ocean-600 shrink-0 mt-0.5"></i>
+                                    <span><strong>Localização:</strong> ${escapeHtml(prop.localizacao)}</span>
+                                </div>
+                                <div class="flex items-start gap-2">
+                                    <i data-lucide="maximize-2" class="w-4 h-4 text-forest-600 shrink-0 mt-0.5"></i>
+                                    <span><strong>Área:</strong> ${escapeHtml(prop.area)}</span>
+                                </div>
+                            </div>
+
+                            <p class="text-sm text-slate-600 leading-relaxed mb-6 flex-grow">
+                                ${escapeHtml(prop.descricao)}
+                            </p>
+
+                            <div class="pt-4 border-t border-slate-100">
+                                <a href="${waLink}" target="_blank" rel="noopener noreferrer"
+                                   class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-700 shadow-sm transition-colors">
+                                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                    Falar com o Consultor
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // Lista dentro do Painel Admin
+        function renderAdminList() {
+            const container = document.getElementById('admin-properties-list');
+            if (!container) return;
+
+            if (properties.length === 0) {
+                container.innerHTML = '<p class="text-xs text-slate-500 text-center py-6 bg-slate-50 rounded-xl border border-dashed border-slate-200">Nenhum imóvel cadastrado no Firestore ainda. Use o formulário acima ou clique em "Adicionar 3 Exemplos Iniciais".</p>';
+                return;
+            }
+
+            container.innerHTML = properties.map(prop => `
+                <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-white border border-slate-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <img src="${escapeHtml(prop.imagemUrl || 'https://placehold.co/120x80/e0f2fe/0369a1?text=Foto')}"
+                             onerror="this.onerror=null; this.src='https://placehold.co/120x80/e0f2fe/0369a1?text=Foto';"
+                             class="w-14 h-10 rounded-lg object-cover shrink-0 bg-slate-100" alt="">
+                        <div class="min-w-0">
+                            <p class="text-sm font-bold text-slate-800 truncate">${escapeHtml(prop.titulo)}</p>
+                            <p class="text-xs text-slate-500 truncate">${escapeHtml(prop.preco)} • ${escapeHtml(prop.area)} • ${escapeHtml(prop.categoria)}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button onclick="startEditProperty('${prop.id}')" class="p-2 rounded-lg bg-ocean-50 text-ocean-700 hover:bg-ocean-100" title="Editar">
+                            <i data-lucide="pencil" class="w-4 h-4"></i>
+                        </button>
+                        <button onclick="openDeleteModal('${prop.id}')" class="p-2 rounded-lg bg-red-50 text-red-600 hover:bg-red-100" title="Remover">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // ==================== AUTENTICAÇÃO (FIREBASE AUTH) ====================
+        onAuthStateChanged(auth, (user) => {
+            currentUser = user;
+            if (user) {
+                document.getElementById('admin-user-email').textContent = user.email;
+            }
+        });
+
+        window.openAdminAccess = function() {
+            if (currentUser) {
+                openAdminPanelModal();
+            } else {
+                document.getElementById('login-error').classList.add('hidden');
+                document.getElementById('admin-password').value = '';
+                const modal = document.getElementById('admin-login-modal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                lucide.createIcons();
+            }
+        };
+
+        window.closeAdminLoginModal = function() {
+            const modal = document.getElementById('admin-login-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.handleAdminLogin = async function(event) {
+            event.preventDefault();
+            const email = document.getElementById('admin-email').value.trim();
+            const password = document.getElementById('admin-password').value;
+            const errorEl = document.getElementById('login-error');
+            const btn = document.getElementById('login-submit-btn');
+
+            errorEl.classList.add('hidden');
+            btn.disabled = true;
+            btn.textContent = 'Entrando...';
+
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                window.closeAdminLoginModal();
+                openAdminPanelModal();
+                showToast('Login realizado com sucesso!');
+            } catch (error) {
+                console.error(error);
+                errorEl.textContent = 'E-mail ou senha inválidos. Verifique suas credenciais no Firebase Authentication.';
+                errorEl.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i data-lucide="log-in" class="w-4 h-4"></i> Entrar no Painel';
+                lucide.createIcons();
+            }
+        };
+
+        window.handleAdminLogout = async function() {
+            try {
+                await signOut(auth);
+                window.closeAdminPanelModal();
+                showToast('Você saiu do Painel Administrativo.');
+            } catch (error) {
+                showToast('Erro ao sair.', true);
+            }
+        };
+
+        function openAdminPanelModal() {
+            updateGlobalWhatsAppLinks();
+            renderAdminList();
+            const modal = document.getElementById('admin-panel-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        window.closeAdminPanelModal = function() {
+            const modal = document.getElementById('admin-panel-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.switchAdminTab = function(tab) {
+            const tabImoveis = document.getElementById('admin-tab-imoveis');
+            const tabConfig = document.getElementById('admin-tab-config');
+            const btnImoveis = document.getElementById('tab-btn-imoveis');
+            const btnConfig = document.getElementById('tab-btn-config');
+
+            if (tab === 'imoveis') {
+                tabImoveis.classList.remove('hidden');
+                tabConfig.classList.add('hidden');
+                btnImoveis.className = 'px-4 py-3.5 text-sm font-bold border-b-2 border-ocean-600 text-ocean-700 flex items-center gap-2 transition-colors';
+                btnConfig.className = 'px-4 py-3.5 text-sm font-medium border-b-2 border-transparent text-slate-600 hover:text-slate-900 flex items-center gap-2 transition-colors';
+            } else {
+                tabImoveis.classList.add('hidden');
+                tabConfig.classList.remove('hidden');
+                btnConfig.className = 'px-4 py-3.5 text-sm font-bold border-b-2 border-ocean-600 text-ocean-700 flex items-center gap-2 transition-colors';
+                btnImoveis.className = 'px-4 py-3.5 text-sm font-medium border-b-2 border-transparent text-slate-600 hover:text-slate-900 flex items-center gap-2 transition-colors';
+            }
+            lucide.createIcons();
+        };
+
+        // ==================== CRUD FIRESTORE: IMÓVEIS ====================
+        window.updateImagePreview = function(url) {
+            const preview = document.getElementById('image-preview');
+            preview.src = url.trim() || 'https://placehold.co/600x400/e0f2fe/0369a1?text=Preview+da+Foto';
+        };
+
+        window.handlePropertySubmit = async function(event) {
+            event.preventDefault();
+            if (!currentUser) {
+                showToast('Faça login como administrador.', true);
+                return;
+            }
+
+            const editId = document.getElementById('edit-id').value;
+            const payload = {
+                titulo: document.getElementById('titulo').value.trim(),
+                categoria: document.getElementById('categoria').value,
+                area: document.getElementById('area').value.trim(),
+                localizacao: document.getElementById('localizacao').value.trim(),
+                preco: document.getElementById('preco').value.trim(),
+                descricao: document.getElementById('descricao').value.trim(),
+                imagemUrl: document.getElementById('imagemUrl').value.trim()
+            };
+
+            const btn = document.getElementById('submit-property-btn');
+            btn.disabled = true;
+
+            try {
+                if (editId) {
+                    await updateDoc(doc(db, 'imoveis', editId), payload);
+                    showToast('Imóvel atualizado com sucesso!');
+                } else {
+                    payload.createdAt = serverTimestamp();
+                    await addDoc(collection(db, 'imoveis'), payload);
+                    showToast('Novo imóvel cadastrado no Firebase!');
+                }
+                window.resetPropertyForm();
+            } catch (error) {
+                console.error(error);
+                showToast('Erro ao salvar imóvel. Verifique as regras do Firestore.', true);
+            } finally {
+                btn.disabled = false;
+            }
+        };
+
+        window.startEditProperty = function(id) {
+            const prop = properties.find(p => p.id === id);
+            if (!prop) return;
+
+            document.getElementById('edit-id').value = prop.id;
+            document.getElementById('titulo').value = prop.titulo || '';
+            document.getElementById('categoria').value = prop.categoria || 'praia';
+            document.getElementById('area').value = prop.area || '';
+            document.getElementById('localizacao').value = prop.localizacao || '';
+            document.getElementById('preco').value = prop.preco || '';
+            document.getElementById('descricao').value = prop.descricao || '';
+            document.getElementById('imagemUrl').value = prop.imagemUrl || '';
+            window.updateImagePreview(prop.imagemUrl || '');
+
+            document.getElementById('form-title').textContent = 'Editar Imóvel Selecionado';
+            document.getElementById('submit-property-btn').innerHTML = '<i data-lucide="check" class="w-4 h-4"></i> Atualizar Imóvel';
+            document.getElementById('cancel-edit-btn').classList.remove('hidden');
+            window.switchAdminTab('imoveis');
+            document.getElementById('property-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            lucide.createIcons();
+        };
+
+        window.resetPropertyForm = function() {
+            document.getElementById('property-form').reset();
+            document.getElementById('edit-id').value = '';
+            window.updateImagePreview('');
+            document.getElementById('form-title').textContent = 'Cadastrar Novo Imóvel / Terreno';
+            document.getElementById('submit-property-btn').innerHTML = '<i data-lucide="save" class="w-4 h-4"></i> Salvar Imóvel no Firebase';
+            document.getElementById('cancel-edit-btn').classList.add('hidden');
+            lucide.createIcons();
+        };
+
+        window.openDeleteModal = function(id) {
+            propertyIdToDelete = id;
+            const modal = document.getElementById('delete-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        window.closeDeleteModal = function() {
+            propertyIdToDelete = null;
+            const modal = document.getElementById('delete-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        };
+
+        window.confirmDeleteProperty = async function() {
+            if (!propertyIdToDelete || !currentUser) return;
+            try {
+                await deleteDoc(doc(db, 'imoveis', propertyIdToDelete));
+                showToast('Imóvel removido do Firestore.');
+            } catch (error) {
+                console.error(error);
+                showToast('Erro ao remover imóvel.', true);
+            } finally {
+                window.closeDeleteModal();
+            }
+        };
+
+        // Botão para popular 3 exemplos iniciais rapidamente no Firestore
+        window.seedSampleProperties = async function() {
+            if (!currentUser) return;
+            const samples = [
+                {
+                    titulo: 'Lote Plano Próximo à Praia em Porto de Sauípe',
+                    localizacao: 'Porto de Sauípe • Litoral (300m do mar)',
+                    categoria: 'praia',
+                    area: '360 m² (12m x 30m)',
+                    preco: 'R$ 145.000,00',
+                    descricao: 'Terreno pronto para construir, rua de fácil acesso, rede elétrica e água disponíveis. Excelente para casa de veraneio ou pousada próxima à praia.',
+                    imagemUrl: 'https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=900&q=80',
+                    createdAt: serverTimestamp()
+                },
+                {
+                    titulo: 'Terreno Amplo em Área de Mata e Verde',
+                    localizacao: 'Porto de Sauípe • Região da Mata',
+                    categoria: 'mata',
+                    area: '600 m² (20m x 30m)',
+                    preco: 'R$ 95.000,00',
+                    descricao: 'Local super tranquilo cercado por vegetação nativa, ideal para quem busca sossego, chácara ou projeto sustentável. Documentação em dia.',
+                    imagemUrl: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80',
+                    createdAt: serverTimestamp()
+                },
+                {
+                    titulo: 'Terreno Comercial / Residencial no Centro',
+                    localizacao: 'Porto de Sauípe • Centro da Cidade',
+                    categoria: 'cidade',
+                    area: '250 m² (10m x 25m)',
+                    preco: 'R$ 110.000,00',
+                    descricao: 'Ótima localização próxima a mercados, farmácias e ponto de ônibus. Ideal para residência fixa ou ponto comercial na região central.',
+                    imagemUrl: 'https://images.unsplash.com/photo-1582407947304-fd86f028f716?auto=format&fit=crop&w=900&q=80',
+                    createdAt: serverTimestamp()
+                }
+            ];
+
+            try {
+                for (const item of samples) {
+                    await addDoc(collection(db, 'imoveis'), item);
+                }
+                showToast('3 exemplos iniciais adicionados ao Firestore!');
+            } catch (error) {
+                console.error(error);
+                showToast('Erro ao adicionar exemplos. Verifique as regras do Firestore.', true);
+            }
+        };
+
+        // ==================== CONFIGURAÇÕES (WHATSAPP) ====================
+        window.handleSaveConfig = async function(event) {
+            event.preventDefault();
+            if (!currentUser) return;
+
+            const whatsapp = document.getElementById('config-whatsapp').value.replace(/\D/g, '');
+            const mensagemPadrao = document.getElementById('config-mensagem').value.trim();
+
+            if (!whatsapp) {
+                showToast('Informe um número de WhatsApp válido.', true);
+                return;
+            }
+
+            try {
+                await setDoc(doc(db, 'configuracoes', 'geral'), {
+                    whatsapp,
+                    mensagemPadrao
+                }, { merge: true });
+                showToast('Configurações de WhatsApp salvas na nuvem!');
+            } catch (error) {
+                console.error(error);
+                showToast('Erro ao salvar configurações.', true);
+            }
+        };
+
+        // ==================== FILTROS E MENU MOBILE ====================
+        window.setFilter = function(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === currentFilter) {
+                    btn.className = 'filter-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-ocean-600 text-white shadow-sm transition-all';
+                } else {
+                    btn.className = 'filter-btn px-4 py-2 rounded-xl text-sm font-medium bg-white text-slate-700 border border-slate-200 hover:bg-ocean-50 transition-all';
+                }
+            });
+            renderProperties();
+        };
+
+        window.toggleMobileMenu = function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        };
+
+        // Inicialização
+        updateGlobalWhatsAppLinks();
+        listenToConfig();
+        listenToProperties();
+        lucide.createIcons();
+    </script>
+</body>
+</html>
